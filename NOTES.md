@@ -1,0 +1,3 @@
+- in @Product.kt enum class (enumeration class) is used for group of constant value
+- in @Product.kt why subclass inside enum class use ,? because it's not a subclass. it is a list of instance or enum entries. because it's a list of choices Kotlin requiring it to use ,
+- 

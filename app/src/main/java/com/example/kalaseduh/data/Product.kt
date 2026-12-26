@@ -35,12 +35,21 @@ enum class SweetLevel(
     FREE("Sugar Free")
 }
 
+enum class ProductCardLandscape{
+    HORIZONTAL,
+    VERTICAL
+}
+
 data class Product(
     val id: Int,
     val image: String,
     val name: String,
     val desc: String,
     val price: Int,
+)
+
+data class ProductVariation(
+    val product: Product,
     val temperature: ProductTemperature = ProductTemperature.ICE,
     val size: ProductSize = ProductSize.REGULAR,
     val milkOptions: MilkOption = MilkOption.OAT,

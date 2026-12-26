@@ -39,6 +39,7 @@ val OutlineLight = Color(0xFF717971)
 val OutlineVariantLight = Color(0xFFC1C9BF)
 val InverseSurfaceLight = Color(0xFF2E312E)
 val InverseOnSurfaceLight = Color(0xFFF0F1EC)
+val BorderColor = OutlineVariantLight
 
 // DARK COLOR
 val PrimaryDark = Color(0xFFA1D2AC)

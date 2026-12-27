@@ -15,6 +15,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -28,10 +32,14 @@ import com.example.kalaseduh.ui.theme.BorderColor
 import com.example.kalaseduh.ui.theme.OnSurfaceLight
 import com.example.kalaseduh.ui.theme.OutlineVariantLight
 import com.example.kalaseduh.ui.theme.PrimaryLight
+import com.example.kalaseduh.ui.theme.SurfaceContainerHighLight
+import com.example.kalaseduh.ui.theme.SurfaceContainerLight
 import com.example.kalaseduh.ui.theme.SurfaceContainerLowLight
 
 @Composable
 fun OrderActiveCard(modifier: Modifier = Modifier) {
+    var currentStatus by remember { mutableStateOf(OrderTicket.ACCEPTED) }
+
     Column(
         modifier =
             modifier
@@ -51,9 +59,11 @@ fun OrderActiveCard(modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             OrderTicket.entries.forEach { step ->
+                val isActive = step.ordinal <= currentStatus.ordinal
                 TicketStatus(
                     Modifier.weight(1f),
                     step.label,
+                    isActive
                 )
             }
         }
@@ -113,6 +123,7 @@ private fun OrderInformation() {
 private fun TicketStatus(
     modifier: Modifier = Modifier,
     status: String,
+    isActive: Boolean
 ) {
     Column(
         modifier = modifier,
@@ -123,7 +134,7 @@ private fun TicketStatus(
                 .fillMaxWidth()
                 .height(6.dp)
                 .background(
-                    color = PrimaryLight,
+                    color = if (isActive) PrimaryLight else SurfaceContainerHighLight,
                     shape = RoundedCornerShape(50.dp),
                 ),
         )

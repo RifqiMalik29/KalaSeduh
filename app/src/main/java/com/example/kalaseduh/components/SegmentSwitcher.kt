@@ -28,64 +28,69 @@ import com.example.kalaseduh.ui.theme.PrimaryLight
 import com.example.kalaseduh.ui.theme.SurfaceContainerLight
 
 @Composable
-fun OrderTypeSwitcher(
-    selectedType: OrderType,
-    onTypeSelected: (OrderType) -> Unit
+fun <T> SegmentSwitcher(
+    items: List<T>,
+    selectedItem: T,
+    label: (T) -> String,
+    onItemSelected: (T) -> Unit,
+    deleteBottomText: Boolean = false,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(
-                color = SurfaceContainerLight,
-                shape = RoundedCornerShape(50.dp)
-            )
-            .border(
-                width = 1.dp,
-                color = OutlineVariantLight,
-                shape = RoundedCornerShape(50.dp)
-            )
-            .padding(4.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(
+                    color = SurfaceContainerLight,
+                    shape = RoundedCornerShape(50.dp),
+                ).border(
+                    width = 1.dp,
+                    color = OutlineVariantLight,
+                    shape = RoundedCornerShape(50.dp),
+                ).padding(4.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        OrderType.entries.forEach { type ->
-            val isActive: Boolean = selectedType == type
+        items.forEach { item ->
+            val isActive: Boolean = selectedItem == item
             Button(
                 onClick = {
-                    onTypeSelected(type)
+                    onItemSelected(item)
                 },
                 shape = RoundedCornerShape(50.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (isActive) PrimaryLight else Color.Transparent,
-                    contentColor = if (isActive) Color.White else OnSurfaceLight
-                ),
+                colors =
+                    ButtonDefaults.buttonColors(
+                        containerColor = if (isActive) PrimaryLight else Color.Transparent,
+                        contentColor = if (isActive) Color.White else OnSurfaceLight,
+                    ),
                 contentPadding = PaddingValues(vertical = 13.dp),
                 elevation = ButtonDefaults.buttonElevation(0.dp),
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             ) {
                 Text(
-                    text = type.label,
+                    text = label(item),
                     fontWeight = FontWeight.Bold,
-                    fontSize = 12.sp
+                    fontSize = 12.sp,
                 )
             }
         }
     }
     Spacer(Modifier.height(8.dp))
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            "Pesan dari meja * Siap dalam 10 menit",
-            fontSize = 12.sp,
-            color = OnSurfaceVariantLight
-        )
-        Text(
-            "Buka 08:00 - 22:00",
-            fontSize = 12.sp,
-            color = PrimaryLight
-        )
+    if (!deleteBottomText) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                "Pesan dari meja * Siap dalam 10 menit",
+                fontSize = 12.sp,
+                color = OnSurfaceVariantLight,
+            )
+            Text(
+                "Buka 08:00 - 22:00",
+                fontSize = 12.sp,
+                color = PrimaryLight,
+            )
+        }
     }
 }

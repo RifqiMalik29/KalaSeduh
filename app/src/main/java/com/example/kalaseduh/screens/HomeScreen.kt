@@ -43,10 +43,10 @@ import androidx.navigation.compose.rememberNavController
 import com.example.kalaseduh.components.FloatingCartBar
 import com.example.kalaseduh.components.MenuFilter
 import com.example.kalaseduh.components.MenuTitle
-import com.example.kalaseduh.components.OrderTypeSwitcher
 import com.example.kalaseduh.components.ProductCardHorizontal
 import com.example.kalaseduh.components.ProductCardVertical
 import com.example.kalaseduh.components.ReservationCard
+import com.example.kalaseduh.components.SegmentSwitcher
 import com.example.kalaseduh.data.MenuFilterType
 import com.example.kalaseduh.data.OrderType
 import com.example.kalaseduh.data.ProductData
@@ -57,36 +57,37 @@ import com.example.kalaseduh.ui.theme.OutlineVariantLight
 import com.example.kalaseduh.ui.theme.PrimaryLight
 
 @Composable
-fun HomeScreen(
-    navController: NavController
-) {
+fun HomeScreen(navController: NavController) {
     var orderType by remember { mutableStateOf(OrderType.DINE) }
     var filterType by remember { mutableStateOf(MenuFilterType.ALL) }
     val products = ProductData.products
 
     Box(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize(),
     ) {
         Column(
             Modifier
                 .fillMaxSize()
                 .background(color = BackgroundLight)
                 .verticalScroll(rememberScrollState())
-                .padding(vertical = 16.dp)
+                .padding(vertical = 16.dp),
         ) {
             Column(
-                modifier = Modifier
-                    .padding(horizontal = 16.dp)
+                modifier =
+                    Modifier
+                        .padding(horizontal = 16.dp),
             ) {
                 HomeHeader()
                 Spacer(Modifier.height(12.dp))
-                OrderTypeSwitcher(
-                    selectedType = orderType,
-                    onTypeSelected = { orderType = it }
+                SegmentSwitcher(
+                    items = OrderType.entries,
+                    selectedItem = orderType,
+                    label = { it.label },
+                    onItemSelected = { orderType = it },
                 )
                 Spacer(Modifier.height(28.dp))
                 ReservationCard(
-                    availableSpace = 14
+                    availableSpace = 14,
                 )
                 Spacer(Modifier.height(28.dp))
                 TodayFavorite()
@@ -94,32 +95,32 @@ fun HomeScreen(
             Spacer(Modifier.height(12.dp))
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
-                contentPadding = PaddingValues(horizontal = 16.dp)
+                contentPadding = PaddingValues(horizontal = 16.dp),
             ) {
                 items(products) { product ->
                     ProductCardVertical(
                         product,
-                        modifier = Modifier.width(210.dp)
+                        modifier = Modifier.width(210.dp),
                     )
                 }
             }
             Spacer(Modifier.height(28.dp))
             MenuTitle(
                 "Menu lengkap",
-                modifier = Modifier.padding(horizontal = 16.dp)
+                modifier = Modifier.padding(horizontal = 16.dp),
             )
             Spacer(Modifier.height(12.dp))
             MenuFilter(
                 selectedFilter = filterType,
-                onPressFilter = { filterType = it }
+                onPressFilter = { filterType = it },
             )
             Column(
                 modifier = Modifier.padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 products.forEach { product ->
                     ProductCardHorizontal(
-                        product = product
+                        product = product,
                     )
                 }
             }
@@ -129,9 +130,10 @@ fun HomeScreen(
             2,
             64000,
             {},
-            modifier = Modifier
-                .align(Alignment.BottomCenter) // avoid using BottomEnd. even though it's same in UI but for contingency plan when device have big width it will stay in the middle. but if we use BottomEnd it will end up in right side.
-                .padding(vertical = 11.dp, horizontal = 16.dp)
+            modifier =
+                Modifier
+                    .align(Alignment.BottomCenter) // avoid using BottomEnd. even though it's same in UI but for contingency plan when device have big width it will stay in the middle. but if we use BottomEnd it will end up in right side.
+                    .padding(vertical = 11.dp, horizontal = 16.dp),
         )
     }
 }
@@ -141,30 +143,30 @@ fun HomeHeader() {
     Row(
         Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Column {
             Row(
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
                     Icons.Default.AddLocation,
                     contentDescription = "location",
-                    tint = PrimaryLight
+                    tint = PrimaryLight,
                 )
                 Spacer(Modifier.width(4.dp))
                 Text(
                     "Kemang, Jakarta Selatan",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
-                    color = OnSurfaceLight
+                    color = OnSurfaceLight,
                 )
             }
             Spacer(Modifier.height(4.dp))
             Text(
                 "Kala Seduh",
                 fontSize = 28.sp,
-                color = OnSurfaceLight
+                color = OnSurfaceLight,
             )
         }
         BadgedBox(
@@ -175,27 +177,27 @@ fun HomeHeader() {
                 ) {
                     Text(
                         text = "2",
-                        fontSize = 12.sp
+                        fontSize = 12.sp,
                     )
                 }
-            }
+            },
         ) {
             OutlinedIconButton(
                 onClick = {},
                 modifier = Modifier.size(40.dp),
-                border = BorderStroke(
-                    width = 1.dp,
-                    color = OutlineVariantLight
-                )
+                border =
+                    BorderStroke(
+                        width = 1.dp,
+                        color = OutlineVariantLight,
+                    ),
             ) {
                 Icon(
                     Icons.Default.ShoppingBag,
                     contentDescription = "shopping-bag",
-                    tint = Color.Black
+                    tint = Color.Black,
                 )
             }
         }
-
     }
 }
 
@@ -204,15 +206,15 @@ fun TodayFavorite() {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         MenuTitle(
-            "Favorit hari ini"
+            "Favorit hari ini",
         )
         Text(
             "Racikan barista",
             fontSize = 12.sp,
-            color = OnSurfaceVariantLight
+            color = OnSurfaceVariantLight,
         )
     }
 }
@@ -221,6 +223,6 @@ fun TodayFavorite() {
 @Composable
 fun GeneralPreview() {
     HomeScreen(
-        navController = rememberNavController()
+        navController = rememberNavController(),
     )
 }

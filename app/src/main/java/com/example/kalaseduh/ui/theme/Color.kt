@@ -12,7 +12,7 @@ val Pink40 = Color(0xFF7D5260)
 
 // CUSTOM COLOR BELOW
 
-//LIGHT COLOR
+// LIGHT COLOR
 val PrimaryLight = Color(0xFF144226)
 val OnPrimaryLight = Color(0xFFFFFFFF)
 val PrimaryContainerLight = Color(0xFF2D5A3C)

@@ -25,7 +25,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.kalaseduh.screens.HomeScreen
 import com.example.kalaseduh.screens.order.OrderScreen
-import com.example.kalaseduh.screens.ReservationScreen
+import com.example.kalaseduh.screens.reservation.ReservationScreen
 import com.example.kalaseduh.ui.theme.OnSurfaceVariantLight
 import com.example.kalaseduh.ui.theme.OutlineVariantLight
 import com.example.kalaseduh.ui.theme.PrimaryLight

@@ -20,7 +20,9 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.kalaseduh.components.SegmentSwitcher
 import com.example.kalaseduh.data.OrderStatus
+import com.example.kalaseduh.screens.order.components.OrderActiveCard
 import com.example.kalaseduh.screens.order.components.OrderHeader
+import com.example.kalaseduh.screens.order.data.OrderData
 import com.example.kalaseduh.ui.theme.BackgroundLight
 
 @Composable
@@ -48,6 +50,10 @@ fun OrderScreen(
             deleteBottomText = true,
         )
         Spacer(Modifier.height(28.dp))
+        OrderData.ticket.forEach { summary ->
+            OrderActiveCard(summary)
+            Spacer(Modifier.height(12.dp))
+        }
     }
 }
 

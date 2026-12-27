@@ -13,12 +13,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -27,19 +26,25 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.kalaseduh.data.OrderType
+import com.example.kalaseduh.screens.order.data.OrderData
+import com.example.kalaseduh.screens.order.data.OrderItem
+import com.example.kalaseduh.screens.order.data.OrderSummary
 import com.example.kalaseduh.screens.order.data.OrderTicket
 import com.example.kalaseduh.ui.theme.BorderColor
 import com.example.kalaseduh.ui.theme.OnSurfaceLight
+import com.example.kalaseduh.ui.theme.OnSurfaceVariantLight
 import com.example.kalaseduh.ui.theme.OutlineVariantLight
 import com.example.kalaseduh.ui.theme.PrimaryLight
 import com.example.kalaseduh.ui.theme.SurfaceContainerHighLight
-import com.example.kalaseduh.ui.theme.SurfaceContainerLight
 import com.example.kalaseduh.ui.theme.SurfaceContainerLowLight
+import com.example.kalaseduh.utils.toRupiah
 
 @Composable
-fun OrderActiveCard(modifier: Modifier = Modifier) {
-    var currentStatus by remember { mutableStateOf(OrderTicket.ACCEPTED) }
-
+fun OrderActiveCard(
+    order: OrderSummary,
+    modifier: Modifier = Modifier,
+) {
     Column(
         modifier =
             modifier
@@ -52,26 +57,46 @@ fun OrderActiveCard(modifier: Modifier = Modifier) {
                     shape = RoundedCornerShape(16.dp),
                 ).padding(16.dp),
     ) {
-        OrderInformation()
+        OrderInformation(
+            order.code,
+            order.type,
+            order.status,
+            order.eta,
+        )
         Spacer(Modifier.height(16.dp))
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             OrderTicket.entries.forEach { step ->
-                val isActive = step.ordinal <= currentStatus.ordinal
+                val isActive = step.ordinal <= order.ticketStatus.ordinal
                 TicketStatus(
                     Modifier.weight(1f),
                     step.label,
-                    isActive
+                    isActive,
                 )
             }
         }
+        HorizontalDivider(
+            modifier = Modifier.padding(bottom = 12.dp, top = 16.dp),
+            thickness = 1.dp,
+            color = BorderColor,
+        )
+        TicketItem(
+            items = order.items,
+            totalPrice = order.totalPrice,
+            paymentMethod = order.paymentMethod,
+        )
     }
 }
 
 @Composable
-private fun OrderInformation() {
+private fun OrderInformation(
+    orderCode: String,
+    orderType: OrderType,
+    orderStatus: String,
+    orderEta: Int,
+) {
     Row(
         modifier =
             Modifier
@@ -84,13 +109,13 @@ private fun OrderInformation() {
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
-                "KS-2412-M3 * Dine-in",
+                "$orderCode · ${orderType.label}",
                 fontSize = 12.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                "Sedang disiapkan barista",
+                orderStatus,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 color = OnSurfaceLight,
@@ -110,7 +135,7 @@ private fun OrderInformation() {
                     ).padding(horizontal = 12.dp, vertical = 9.dp),
         ) {
             Text(
-                "~8 mnt",
+                "~$orderEta mnt",
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 color = PrimaryLight,
@@ -123,7 +148,7 @@ private fun OrderInformation() {
 private fun TicketStatus(
     modifier: Modifier = Modifier,
     status: String,
-    isActive: Boolean
+    isActive: Boolean,
 ) {
     Column(
         modifier = modifier,
@@ -148,8 +173,57 @@ private fun TicketStatus(
     }
 }
 
+@Composable
+private fun TicketItem(
+    modifier: Modifier = Modifier,
+    items: List<OrderItem>,
+    totalPrice: Int,
+    paymentMethod: String,
+) {
+    val itemText = items.joinToString(", ") { "${it.amount}x ${it.item}" }
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(
+            Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(
+                itemText,
+                fontSize = 14.sp,
+                color = OnSurfaceLight,
+                lineHeight = 20.sp,
+            )
+            Text(
+                "${totalPrice.toRupiah()} · $paymentMethod",
+                fontSize = 12.sp,
+                color = OnSurfaceVariantLight,
+            )
+        }
+        Spacer(Modifier.width(8.dp))
+        Button(
+            onClick = {},
+            shape = RoundedCornerShape(50.dp),
+            colors =
+                ButtonDefaults.buttonColors(
+                    containerColor = PrimaryLight,
+                    contentColor = Color.White,
+                ),
+        ) {
+            Text(
+                "Lihat Tiket",
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+            )
+        }
+    }
+}
+
 @Preview
 @Composable
-fun OrderActiveCardPreview() {
-    OrderActiveCard()
+private fun OrderActiveCardPreview() {
+    OrderActiveCard(
+        order = OrderData.ticket.first(),
+    )
 }

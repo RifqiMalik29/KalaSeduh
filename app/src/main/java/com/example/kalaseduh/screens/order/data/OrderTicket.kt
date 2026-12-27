@@ -26,3 +26,15 @@ data class OrderSummary(
     val paymentMethod: String,
     val ticketStatus: OrderTicket,
 )
+
+data class ReservationDetail(
+    val guest: Int,
+    val table: String,
+    val area: String,
+    val date: String
+)
+
+data class ReservationSummary(
+    val reservationDetail: ReservationDetail,
+    val reservationID: Int
+)

@@ -21,3 +21,17 @@ object OrderData {
             ),
         )
 }
+
+object ReservationData {
+    val ticket = listOf(
+        ReservationSummary(
+            reservationID = 1,
+            reservationDetail = ReservationDetail(
+                guest = 2,
+                table = "M3",
+                area = "Dekat Stopkontak",
+                date = "2026-12-27T10:54:00Z"
+            )
+        )
+    )
+}

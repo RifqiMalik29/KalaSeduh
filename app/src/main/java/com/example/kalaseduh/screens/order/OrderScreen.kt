@@ -22,7 +22,9 @@ import com.example.kalaseduh.components.SegmentSwitcher
 import com.example.kalaseduh.data.OrderStatus
 import com.example.kalaseduh.screens.order.components.OrderActiveCard
 import com.example.kalaseduh.screens.order.components.OrderHeader
+import com.example.kalaseduh.screens.order.components.ReservationActiveCard
 import com.example.kalaseduh.screens.order.data.OrderData
+import com.example.kalaseduh.screens.order.data.ReservationData
 import com.example.kalaseduh.ui.theme.BackgroundLight
 
 @Composable
@@ -52,6 +54,10 @@ fun OrderScreen(
         Spacer(Modifier.height(28.dp))
         OrderData.ticket.forEach { summary ->
             OrderActiveCard(summary)
+            Spacer(Modifier.height(12.dp))
+        }
+        ReservationData.ticket.forEach { item ->
+            ReservationActiveCard(reservation = item)
             Spacer(Modifier.height(12.dp))
         }
     }

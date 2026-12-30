@@ -28,7 +28,6 @@ enum class MilkOption(
 
 enum class SweetLevel(
     val label: String,
-    val extraPrice: Int = 0
 ) {
     NORMAL("Normal"),
     LESS("Less Sugar"),

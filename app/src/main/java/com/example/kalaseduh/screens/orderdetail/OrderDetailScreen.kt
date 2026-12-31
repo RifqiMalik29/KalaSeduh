@@ -50,9 +50,11 @@ import com.example.kalaseduh.ui.theme.PrimaryLight
 
 @Composable
 fun OrderDetailScreen(
-    navController: NavController
+    navController: NavController,
+    productId: Int,
 ) {
-    val productDetail = ProductData.products.first()
+    val productDetail = ProductData.products.find { it.id == productId } ?: ProductData.products.first()
+
     var selectedTemp by remember { mutableStateOf(ProductTemperature.ICE) }
     var selectedSize by remember { mutableStateOf(ProductSize.REGULAR) }
     var selectedMilk by remember { mutableStateOf(MilkOption.OAT) }
@@ -73,7 +75,11 @@ fun OrderDetailScreen(
                 .padding(16.dp)
         ) {
             OrderDetailHeader(
-                label = "Detail Minuman"
+                label = "Detail Minuman",
+                modifier = Modifier.padding(bottom = 12.dp),
+                onClickLeft = {
+
+                }
             )
             AsyncImage(
                 productDetail.image,
@@ -87,6 +93,7 @@ fun OrderDetailScreen(
                     ),
                 contentScale = ContentScale.Crop,
             )
+            Spacer(Modifier.height(17.dp))
             ProductDetail(
                 name = productDetail.name,
                 price = productDetail.price,
@@ -159,6 +166,7 @@ fun OrderDetailScreen(
                         minLines = 1,
                         maxLines = 3,
                     )
+                    Spacer(Modifier.height(96.dp))
                 }
             }
         }
@@ -176,6 +184,7 @@ fun OrderDetailScreen(
 @Composable
 private fun OrderDetailScreenPreview() {
     OrderDetailScreen(
-        rememberNavController()
+        rememberNavController(),
+        1
     )
 }

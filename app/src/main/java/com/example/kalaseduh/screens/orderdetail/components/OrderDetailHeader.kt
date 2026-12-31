@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Favorite
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -24,7 +25,7 @@ fun OrderDetailHeader(
     onClickRight: () -> Unit = {},
     label: String,
     leftIcon: ImageVector = Icons.Outlined.ArrowBack,
-    rightIcon: ImageVector = Icons.Outlined.Favorite
+    rightIcon: ImageVector = Icons.Outlined.FavoriteBorder
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -47,7 +48,7 @@ fun OrderDetailHeader(
             onClick = {
                 onClickRight()
             },
-            icon = rightIcon
+            icon = rightIcon,
         )
     }
 }

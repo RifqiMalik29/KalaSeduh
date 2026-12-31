@@ -96,9 +96,14 @@ fun AppNavGraph(
                 composable("order") {
                     OrderScreen()
                 }
-                composable("product/{productId}") {
+                composable("product/{productId}") { backStackEntry ->
+                    val productId = backStackEntry.arguments
+                        ?.getString("productId")
+                        ?.toIntOrNull() ?: return@composable
+
                     OrderDetailScreen(
-                        navController
+                        navController,
+                        productId
                     )
                 }
             }

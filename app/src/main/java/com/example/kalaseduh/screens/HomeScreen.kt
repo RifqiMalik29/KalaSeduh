@@ -101,6 +101,9 @@ fun HomeScreen(navController: NavController) {
                     ProductCardVertical(
                         product,
                         modifier = Modifier.width(210.dp),
+                        onClick = {
+                            navController.navigate("product/${product.id}")
+                        }
                     )
                 }
             }
@@ -121,6 +124,9 @@ fun HomeScreen(navController: NavController) {
                 products.forEach { product ->
                     ProductCardHorizontal(
                         product = product,
+                        onClick = {
+                            navController.navigate("product/${product.id}")
+                        }
                     )
                 }
             }
@@ -129,7 +135,9 @@ fun HomeScreen(navController: NavController) {
         FloatingCartBar(
             2,
             64000,
-            {},
+            {
+                navController.navigate("order")
+            },
             modifier =
                 Modifier
                     .align(Alignment.BottomCenter) // avoid using BottomEnd. even though it's same in UI but for contingency plan when device have big width it will stay in the middle. but if we use BottomEnd it will end up in right side.

@@ -43,7 +43,8 @@ import com.example.kalaseduh.utils.toRupiah
 @Composable
 fun ProductCardVertical(
     product: Product,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -87,7 +88,7 @@ fun ProductCardVertical(
             overflow = TextOverflow.Ellipsis
         )
         Row(
-            modifier = modifier
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -99,14 +100,17 @@ fun ProductCardVertical(
                 lineHeight = 20.sp,
                 color = OnBackgroundLight
             )
-            AddToCartButton()
+            AddToCartButton(
+                onClick
+            )
         }
     }
 }
 
 @Composable
 fun ProductCardHorizontal(
-    product: Product
+    product: Product,
+    onClick: () -> Unit
 ) {
     Row(
         modifier = Modifier
@@ -161,14 +165,20 @@ fun ProductCardHorizontal(
             )
         }
         Spacer(Modifier.width(12.dp))
-        AddToCartButton()
+        AddToCartButton(
+            onClick
+        )
     }
 }
 
 @Composable
-fun AddToCartButton() {
+fun AddToCartButton(
+    onClick: () -> Unit
+) {
     OutlinedIconButton(
-        onClick = {},
+        onClick = {
+            onClick()
+        },
         modifier = Modifier.size(32.dp),
         colors = IconButtonDefaults.iconButtonColors(
             containerColor = SurfaceContainerLowLight
@@ -193,6 +203,7 @@ fun ProductCardHorizontalPreview() {
             "Kopi Susu Kala",
             "Espresso blend, susu oat Espresso blend, susu oat Espresso blend, susu oat Espresso blend, susu oat Espresso blend, susu oat",
             32000
-        )
+        ),
+        {}
     )
 }

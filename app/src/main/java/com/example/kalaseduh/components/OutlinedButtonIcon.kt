@@ -7,7 +7,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -24,12 +26,12 @@ fun OutlinedButtonIcon(
     onClick: () -> Unit,
     tint: Color = OnSurfaceLight
 ) {
-    OutlinedButton(
+    OutlinedIconButton (
         onClick = onClick,
         modifier = modifier
             .width(40.dp)
             .height(40.dp),
-        colors = ButtonDefaults.buttonColors(
+        colors = IconButtonDefaults.iconButtonColors(
             containerColor = Color.White
         ),
         border = BorderStroke(1.dp, BorderColor)

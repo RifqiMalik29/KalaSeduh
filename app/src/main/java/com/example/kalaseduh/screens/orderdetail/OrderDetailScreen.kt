@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import coil3.compose.AsyncImage
+import com.example.kalaseduh.data.CartItem
 import com.example.kalaseduh.data.MilkOption
 import com.example.kalaseduh.data.ProductData
 import com.example.kalaseduh.data.ProductSize
@@ -47,19 +48,29 @@ import com.example.kalaseduh.ui.theme.BackgroundLight
 import com.example.kalaseduh.ui.theme.OnBackgroundLight
 import com.example.kalaseduh.ui.theme.OutlineVariantLight
 import com.example.kalaseduh.ui.theme.PrimaryLight
+import com.example.kalaseduh.viewmodel.CartViewModel
 
 @Composable
 fun OrderDetailScreen(
     navController: NavController,
     productId: Int,
+    cartViewModel: CartViewModel
 ) {
-    val productDetail = ProductData.products.find { it.id == productId } ?: ProductData.products.first()
+    val productDetail =
+        ProductData.products.find { it.id == productId } ?: ProductData.products.first()
 
     var selectedTemp by remember { mutableStateOf(ProductTemperature.ICE) }
     var selectedSize by remember { mutableStateOf(ProductSize.REGULAR) }
     var selectedMilk by remember { mutableStateOf(MilkOption.OAT) }
     var selectedSweet by remember { mutableStateOf(SweetLevel.NORMAL) }
     var note by remember { mutableStateOf("") }
+
+    var quantity by remember { mutableStateOf(1) }
+    val unitPrice = productDetail.price +
+            selectedTemp.extraPrice +
+            selectedSize.extraPrice +
+            selectedMilk.extraPrice
+    val totalPrice = unitPrice * quantity
 
 
     Box(
@@ -78,7 +89,7 @@ fun OrderDetailScreen(
                 label = "Detail Minuman",
                 modifier = Modifier.padding(bottom = 12.dp),
                 onClickLeft = {
-
+                    navController.popBackStack()
                 }
             )
             AsyncImage(
@@ -172,10 +183,28 @@ fun OrderDetailScreen(
         }
         BottomButton(
             modifier = Modifier.align(Alignment.BottomCenter),
-            320000000,
-            1,
-            {},
-            {}
+            totalPrice,
+            quantity,
+            {
+                quantity++
+            },
+            {
+                if (quantity > 1) quantity--
+            },
+            {
+                cartViewModel.addToCart(
+                    CartItem(
+                        product = productDetail,
+                        temperature = selectedTemp,
+                        size = selectedSize,
+                        milkOption = selectedMilk,
+                        sweetLevel = selectedSweet,
+                        note = note,
+                        quantity = quantity
+                    )
+                )
+                navController.popBackStack()
+            }
         )
     }
 }
@@ -185,6 +214,7 @@ fun OrderDetailScreen(
 private fun OrderDetailScreenPreview() {
     OrderDetailScreen(
         rememberNavController(),
-        1
+        1,
+        cartViewModel = CartViewModel()
     )
 }

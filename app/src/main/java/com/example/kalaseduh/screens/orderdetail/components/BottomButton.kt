@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -42,6 +41,7 @@ fun BottomButton(
     amount: Int,
     onIncrease: () -> Unit,
     onDecrease: () -> Unit,
+    onClickAdd: () -> Unit
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -107,7 +107,9 @@ fun BottomButton(
                 }
             }
             Button(
-                onClick = {},
+                onClick = {
+                    onClickAdd()
+                },
                 modifier = Modifier
                     .weight(1f)
                     .size(36.dp),
@@ -136,6 +138,7 @@ private fun BottomButtonPreview() {
         Modifier,
         320000000,
         1,
+        {},
         {},
         {}
     )

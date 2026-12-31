@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.kalaseduh.components.FloatingCartBar
@@ -55,9 +56,10 @@ import com.example.kalaseduh.ui.theme.OnSurfaceLight
 import com.example.kalaseduh.ui.theme.OnSurfaceVariantLight
 import com.example.kalaseduh.ui.theme.OutlineVariantLight
 import com.example.kalaseduh.ui.theme.PrimaryLight
+import com.example.kalaseduh.viewmodel.CartViewModel
 
 @Composable
-fun HomeScreen(navController: NavController) {
+fun HomeScreen(navController: NavController, cartViewModel: CartViewModel) {
     var orderType by remember { mutableStateOf(OrderType.DINE) }
     var filterType by remember { mutableStateOf(MenuFilterType.ALL) }
     val products = ProductData.products
@@ -77,7 +79,9 @@ fun HomeScreen(navController: NavController) {
                     Modifier
                         .padding(horizontal = 16.dp),
             ) {
-                HomeHeader()
+                HomeHeader(
+                    cartViewModel.totalItems
+                )
                 Spacer(Modifier.height(12.dp))
                 SegmentSwitcher(
                     items = OrderType.entries,
@@ -132,22 +136,26 @@ fun HomeScreen(navController: NavController) {
             }
             Spacer(Modifier.height(80.dp))
         }
-        FloatingCartBar(
-            2,
-            64000,
-            {
-                navController.navigate("order")
-            },
-            modifier =
-                Modifier
-                    .align(Alignment.BottomCenter) // avoid using BottomEnd. even though it's same in UI but for contingency plan when device have big width it will stay in the middle. but if we use BottomEnd it will end up in right side.
-                    .padding(vertical = 11.dp, horizontal = 16.dp),
-        )
+        if (cartViewModel.totalItems > 0) {
+            FloatingCartBar(
+                cartViewModel.totalItems,
+                cartViewModel.totalPrice,
+                {
+
+                },
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomCenter) // avoid using BottomEnd. even though it's same in UI but for contingency plan when device have big width it will stay in the middle. but if we use BottomEnd it will end up in right side.
+                        .padding(vertical = 11.dp, horizontal = 16.dp),
+            )
+        }
     }
 }
 
 @Composable
-fun HomeHeader() {
+fun HomeHeader(
+    quantity: Int
+) {
     Row(
         Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -179,14 +187,16 @@ fun HomeHeader() {
         }
         BadgedBox(
             badge = {
-                Badge(
-                    containerColor = PrimaryLight,
-                    contentColor = Color.White,
-                ) {
-                    Text(
-                        text = "2",
-                        fontSize = 12.sp,
-                    )
+                if (quantity > 0) {
+                    Badge(
+                        containerColor = PrimaryLight,
+                        contentColor = Color.White,
+                    ) {
+                        Text(
+                            text = "$quantity",
+                            fontSize = 12.sp,
+                        )
+                    }
                 }
             },
         ) {
@@ -232,5 +242,6 @@ fun TodayFavorite() {
 fun GeneralPreview() {
     HomeScreen(
         navController = rememberNavController(),
+        cartViewModel = viewModel()
     )
 }

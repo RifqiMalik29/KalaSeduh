@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -31,6 +32,7 @@ import com.example.kalaseduh.screens.reservation.ReservationScreen
 import com.example.kalaseduh.ui.theme.OnSurfaceVariantLight
 import com.example.kalaseduh.ui.theme.OutlineVariantLight
 import com.example.kalaseduh.ui.theme.PrimaryLight
+import com.example.kalaseduh.viewmodel.CartViewModel
 
 @Composable
 fun AppNavGraph(
@@ -46,6 +48,8 @@ fun AppNavGraph(
         BottomNavItem.Reservation.route
     )
     val showBottomBar = currentRoute in bottomBarRoutes
+
+    val cartViewModel: CartViewModel = viewModel()
 
     Scaffold(
         bottomBar = {
@@ -87,7 +91,8 @@ fun AppNavGraph(
             ) {
                 composable("home") {
                     HomeScreen(
-                        navController
+                        navController,
+                        cartViewModel
                     )
                 }
                 composable("reservation") {
@@ -103,7 +108,8 @@ fun AppNavGraph(
 
                     OrderDetailScreen(
                         navController,
-                        productId
+                        productId,
+                        cartViewModel
                     )
                 }
             }

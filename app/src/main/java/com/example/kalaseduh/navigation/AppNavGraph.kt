@@ -15,6 +15,7 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -25,6 +26,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.kalaseduh.screens.HomeScreen
 import com.example.kalaseduh.screens.order.OrderScreen
+import com.example.kalaseduh.screens.orderdetail.OrderDetailScreen
 import com.example.kalaseduh.screens.reservation.ReservationScreen
 import com.example.kalaseduh.ui.theme.OnSurfaceVariantLight
 import com.example.kalaseduh.ui.theme.OutlineVariantLight
@@ -35,9 +37,19 @@ fun AppNavGraph(
     modifier: Modifier = Modifier
 ) {
     val navController = rememberNavController()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+
+    val bottomBarRoutes = listOf(
+        BottomNavItem.Home.route,
+        BottomNavItem.Order.route,
+        BottomNavItem.Reservation.route
+    )
+    val showBottomBar = currentRoute in bottomBarRoutes
+
     Scaffold(
         bottomBar = {
-            BottomBarNavigation(navController)
+            if (showBottomBar) BottomBarNavigation(navController)
         }
     ) { paddingValues ->
         Box(
@@ -83,6 +95,11 @@ fun AppNavGraph(
                 }
                 composable("order") {
                     OrderScreen()
+                }
+                composable("product/{productId}") {
+                    OrderDetailScreen(
+                        navController
+                    )
                 }
             }
         }

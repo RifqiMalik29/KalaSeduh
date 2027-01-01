@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -42,7 +45,7 @@ import com.example.kalaseduh.data.ProductTemperature
 import com.example.kalaseduh.data.SweetLevel
 import com.example.kalaseduh.screens.orderdetail.components.BottomButton
 import com.example.kalaseduh.screens.orderdetail.components.OrderCustomization
-import com.example.kalaseduh.screens.orderdetail.components.OrderDetailHeader
+import com.example.kalaseduh.components.HeaderWithIcon
 import com.example.kalaseduh.screens.orderdetail.components.ProductDetail
 import com.example.kalaseduh.ui.theme.BackgroundLight
 import com.example.kalaseduh.ui.theme.OnBackgroundLight
@@ -85,12 +88,14 @@ fun OrderDetailScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp)
         ) {
-            OrderDetailHeader(
+            HeaderWithIcon(
                 label = "Detail Minuman",
                 modifier = Modifier.padding(bottom = 12.dp),
                 onClickLeft = {
                     navController.popBackStack()
-                }
+                },
+                leftIcon = Icons.Outlined.ArrowBack,
+                rightIcon = Icons.Outlined.FavoriteBorder
             )
             AsyncImage(
                 productDetail.image,

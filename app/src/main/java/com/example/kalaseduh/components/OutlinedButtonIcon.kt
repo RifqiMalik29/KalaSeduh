@@ -26,22 +26,34 @@ fun OutlinedButtonIcon(
     onClick: () -> Unit,
     tint: Color = OnSurfaceLight
 ) {
-    OutlinedIconButton (
-        onClick = onClick,
-        modifier = modifier
-            .width(40.dp)
-            .height(40.dp),
-        colors = IconButtonDefaults.iconButtonColors(
-            containerColor = Color.White
-        ),
-        border = BorderStroke(1.dp, BorderColor)
-    ) {
-        if (icon != null)
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = tint
-        )
+    if (icon != null) {
+        OutlinedIconButton(
+            onClick = onClick,
+            modifier = modifier
+                .width(40.dp)
+                .height(40.dp),
+            colors = IconButtonDefaults.iconButtonColors(
+                containerColor = Color.White
+            ),
+            border = BorderStroke(1.dp, BorderColor)
+        ) {
+            Icon(
+                icon,
+                contentDescription = null,
+                tint = tint
+            )
+        }
+    } else {
+        OutlinedIconButton(
+            onClick = onClick,
+            modifier = modifier
+                .width(40.dp)
+                .height(40.dp),
+            colors = IconButtonDefaults.iconButtonColors(
+                containerColor = Color.Transparent
+            ),
+            border = BorderStroke(1.dp, Color.Transparent)
+        ) {}
     }
 }
 
